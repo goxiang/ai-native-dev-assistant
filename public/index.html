@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Native Dev Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Native SDLC cockpit</p>
+          <h1>Multi-agent software delivery, from idea to CI repair.</h1>
+          <p class="hero-text">
+            Turn a product request, repository context, and CI log into a traceable workflow across requirement,
+            code understanding, implementation, review, and CI agents.
+          </p>
+          <div class="hero-actions">
+            <button id="load-sample" class="button primary" type="button">Load sample brief</button>
+            <a class="button ghost" href="#workflow">Run workflow</a>
+          </div>
+        </div>
+        <div class="agent-orbit" aria-label="Agent workflow overview">
+          <div class="orbit-card active">Requirement</div>
+          <div class="orbit-card">Code map</div>
+          <div class="orbit-card">Implement</div>
+          <div class="orbit-card">Review</div>
+          <div class="orbit-card">CI repair</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <aside class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Project</p>
+            <h2>Create workspace</h2>
+          </div>
+          <form id="project-form" class="stack">
+            <label>
+              Project name
+              <input name="name" required placeholder="Agentic SDLC Platform">
+            </label>
+            <label>
+              Repository URL
+              <input name="repositoryUrl" placeholder="https://github.com/acme/repo">
+            </label>
+            <label>
+              Local repository path
+              <input name="repositoryPath" placeholder=".">
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="What this platform is meant to improve."></textarea>
+            </label>
+            <button class="button primary full" type="submit">Save project</button>
+          </form>
+          <div class="mini-list" id="project-list"></div>
+        </aside>
+
+        <section id="workflow" class="panel workbench">
+          <div class="panel-heading split">
+            <div>
+              <p class="eyebrow">Workflow</p>
+              <h2>Run agent pipeline</h2>
+            </div>
+            <span id="health-pill" class="pill">Checking agents...</span>
+          </div>
+
+          <form id="run-form" class="stack">
+            <label>
+              Product or engineering request
+              <textarea id="prompt" name="prompt" rows="7" required minlength="10"></textarea>
+            </label>
+            <div class="two-column">
+              <label>
+                Repository snapshot
+                <textarea id="repositorySnapshot" name="repositorySnapshot" rows="10" placeholder="Paste a file tree, selected source excerpts, or use the scanner."></textarea>
+              </label>
+              <label>
+                CI log
+                <textarea id="ciLog" name="ciLog" rows="10" placeholder="Paste failing GitHub Actions, build, or test output."></textarea>
+              </label>
+            </div>
+            <div class="action-row">
+              <button class="button secondary" id="scan-repo" type="button">Scan local path</button>
+              <button class="button primary" type="submit">Run SDLC agents</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading split">
+          <div>
+            <p class="eyebrow">Runs</p>
+            <h2>Agent output</h2>
+          </div>
+          <button id="refresh-runs" class="button ghost" type="button">Refresh</button>
+        </div>
+        <div id="run-list" class="run-list"></div>
+      </section>
+    </main>
+
+    <template id="empty-state">
+      <div class="empty">
+        <p>No runs yet. Load the sample brief or submit your own request to start the agent loop.</p>
+      </div>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

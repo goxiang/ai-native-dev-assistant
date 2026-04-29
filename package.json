@@ -1,0 +1,24 @@
+{
+  "name": "ai-native-dev-assistant",
+  "version": "0.1.0",
+  "description": "An AI Native multi-agent SDLC assistant MVP with a zero-dependency Node.js backend and web console.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-native",
+    "agent",
+    "sdlc",
+    "developer-tools",
+    "code-review",
+    "ci"
+  ],
+  "license": "MIT"
+}
